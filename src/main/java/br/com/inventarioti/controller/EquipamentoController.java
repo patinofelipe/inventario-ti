@@ -92,6 +92,17 @@ public class EquipamentoController {
         return "equipamentos";
     }
 
+    @GetMapping("/localidades")
+    public String listarLocalidades(Model model) {
+
+        model.addAttribute(
+                "dadosLocalidade",
+                equipamentoRepository.contarPorLocalidade()
+        );
+
+        return "equipamentos-localidades";
+    }
+
     @GetMapping("/novo")
     public String novo(Model model) {
         model.addAttribute("equipamento", new Equipamento());

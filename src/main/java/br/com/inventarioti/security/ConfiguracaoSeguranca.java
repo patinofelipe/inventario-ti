@@ -98,6 +98,9 @@ AuthenticationSuccessHandler successHandler = (request, response, authentication
                         "/equipamentos/*/editar")
                         .hasAnyRole("ADM", "USUARIO")
 
+                .requestMatchers(HttpMethod.GET, "/equipamentos/localidades")
+                        .hasAnyRole("ADM", "USUARIO", "CLIENTE")
+
                 .requestMatchers("/equipamentos", "/equipamentos/")
     .hasAnyRole("ADM", "USUARIO", "CLIENTE")
 

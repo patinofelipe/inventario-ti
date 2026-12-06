@@ -7,15 +7,21 @@
 
     <title>Dashboard | Inventário TI</title>
 
-    <link rel="stylesheet" th:href="@{/css/cabecalho.css}">
+    <link rel="stylesheet" th:href="@{/css/cabecalho-institucional.css}">
+    <link rel="stylesheet" th:href="@{/css/navegacao.css}">
+    <link rel="stylesheet" th:href="@{/css/layout-institucional.css}">
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
 </head>
 
 <body>
-<div class="container">
-    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
-</div>
 
+<header th:replace="~{fragments/cabecalho-institucional :: cabecalhoInstitucional}"></header>
+
+<div class="estrutura-aplicacao">
+
+    <aside th:replace="~{fragments/navegacao :: navegacao}"></aside>
+
+    <div class="conteudo-principal">
 <main>
     <section class="cabecalho">
         <h1>Dashboard</h1>
@@ -88,41 +94,7 @@
             </a>
         </article>
 
-        <article class="cartao">
-            <div class="rotulo">Equipamentos sem IP</div>
-
-            <div class="numero"
-                 th:text="${equipamentosSemIp}">
-                0
-            </div>
-
-            <p class="descricao">
-                Equipamentos sem endereço IP cadastrado.
-            </p>
-
-            <a class="botao" th:href="@{/equipamentos}">
-                Consultar inventário
-            </a>
-        </article>
-
-        <article class="cartao">
-            <div class="rotulo">Equipamentos sem MAC</div>
-
-            <div class="numero"
-                 th:text="${equipamentosSemMac}">
-                0
-            </div>
-
-            <p class="descricao">
-                Equipamentos sem endereço MAC cadastrado.
-            </p>
-
-            <a class="botao" th:href="@{/equipamentos}">
-                Consultar inventário
-            </a>
-        </article>
-
-        <article class="cartao secao grafico-status">
+        <article class="cartao grafico-status">
             <h2>Equipamentos por status</h2>
 
             <p class="muted texto-grafico">
@@ -130,19 +102,16 @@
             </p>
 
             <div class="grafico-status-conteudo">
-
                 <div class="grafico-circular"
                      th:style="'background: conic-gradient(#16803d 0% ' + ${percentualAtivos} + '%, #d97706 ' + ${percentualAtivos} + '% 100%);'">
 
                     <div class="grafico-circular-centro">
                         <strong th:text="${totalEquipamentos}">0</strong>
-
                         <span>Equipamentos</span>
                     </div>
                 </div>
 
                 <div class="legenda-grafico">
-
                     <div class="item-legenda">
                         <span class="indicador-legenda indicador-ativo"></span>
                         <span>Ativos:</span>
@@ -154,53 +123,25 @@
                         <span>Inativos:</span>
                         <strong th:text="${equipamentosInativos}">0</strong>
                     </div>
-
                 </div>
             </div>
         </article>
 
-    </section>
+        <article class="cartao localidade-dashboard">
+            <h2>Equipamentos por localidade</h2>
 
-    <section class="cartao secao">
-        <h2>Equipamentos por localidade</h2>
-
-        <p class="muted texto-localidade">
-            Distribuição dos equipamentos registrados em cada localidade.
-        </p>
-
-        <div th:if="${#lists.isEmpty(dadosLocalidade)}">
-            <p class="muted">
-                Nenhum equipamento cadastrado para exibir.
+            <p class="muted texto-localidade">
+                Consulte os equipamentos cadastrados e suas respectivas localidades.
             </p>
-        </div>
 
-        <div th:unless="${#lists.isEmpty(dadosLocalidade)}"
-             class="lista-localidades">
-
-            <div th:each="item : ${dadosLocalidade}">
-
-                <div class="localidade-cabecalho">
-                    <strong th:text="${item[0]}">Localidade</strong>
-
-                    <span th:text="${item[1]}">0</span>
-                </div>
-
-                <div class="barra-localidade">
-
-                    <div class="barra-localidade-preenchimento"
-                         th:style="'width: ' + (${totalEquipamentos > 0} ? (${item[1] * 100.0 / totalEquipamentos}) : 0) + '%;'">
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <p class="botao-consultar-localidade">
-            <a class="botao" th:href="@{/equipamentos}">
+            <a class="botao" th:href="@{/equipamentos/localidades}">
                 Consultar equipamentos
             </a>
-        </p>
+        </article>
+
     </section>
+
+
 
     <section class="cartao secao">
         <h2>Acesso rápido</h2>
@@ -216,5 +157,7 @@
         </div>
     </section>
 </main>
+    </div>
+</div>
 </body>
 </html>

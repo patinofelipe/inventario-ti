@@ -1,38 +1,26 @@
-
-* {
-    box-sizing: border-box;
-}
+/* Dashboard institucional - Inventário TI */
 
 :root {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: #172033;
-}
-
-body {
-    margin: 0;
-    padding: 24px;
-    background: #f3f6fb;
-}
-
-.container {
-    width: 100%;
-    max-width: 1500px;
-    margin: 0 auto;
+    font-family: Roboto, Arial, sans-serif;
+    color: #1b1b1b;
 }
 
 main {
-    max-width: 1100px;
-    margin: 32px auto;
-    padding: 0 20px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0;
 }
 
 .cabecalho {
-    margin-bottom: 26px;
+    margin-bottom: 28px;
 }
 
 .cabecalho h1 {
     margin: 0 0 8px;
+    color: #074b69;
     font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
 }
 
 .muted {
@@ -42,35 +30,35 @@ main {
 
 .grade {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
     align-items: stretch;
 }
 
 .cartao {
-    background: white;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 4px 18px #15294b12;
-    border: 1px solid #e5eaf2;
     min-width: 0;
-    box-sizing: border-box;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
 }
 
 .grafico-status {
-    grid-column: span 2;
+    grid-column: span 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 190px;
 }
 
 .secao {
-    margin-top: 26px;
+    margin-top: 24px;
 }
 
 .secao h2 {
-    font-size: 1.2rem;
     margin-top: 0;
+    color: #074b69;
+    font-size: 1.2rem;
 }
 
 .atalho {
@@ -86,80 +74,94 @@ main {
 }
 
 .numero {
-    color: #123b70;
-    font-size: 2.8rem;
-    font-weight: 750;
-    margin: 14px 0;
+    margin: 10px 0;
+    color: #074b69;
+    font-size: 2.5rem;
+    font-weight: 700;
     line-height: 1.2;
 }
 
 .descricao {
+    margin-bottom: 20px;
     color: #64748b;
     font-size: .9rem;
-    margin-bottom: 20px;
 }
 
 .botao {
-    display: inline-block;
-    background: #1557a6;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid #6B9B8D;
+    border-radius: 4px;
+    background: transparent;
+    color: #477F70;
     text-decoration: none;
-    padding: 11px 16px;
-    border-radius: 8px;
     font-weight: 600;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
 .botao:hover {
-    background: #0e417f;
+    background: #EDF5F1;
+    border-color: #477F70;
+    color: #356E5D;
+}
+
+.botao:focus-visible {
+    outline: 3px solid #00B142;
+    outline-offset: 3px;
 }
 
 /* Gráfico de equipamentos por status */
 
 .texto-grafico {
-    margin-bottom: 24px;
+    margin-bottom: 12px;
 }
 
 .grafico-status-conteudo {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
-    gap: 32px;
+    gap: 18px;
 }
 
 .grafico-circular {
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
     display: flex;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
 }
 
 .grafico-circular-centro {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: white;
     display: flex;
+    width: 76px;
+    height: 76px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
 }
 
 .grafico-circular-centro strong {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
 }
 
 .grafico-circular-centro span {
-    font-size: .8rem;
     color: #64748b;
+    font-size: .68rem;
 }
 
 .legenda-grafico {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
+    font-size: .9rem;
 }
 
 .item-legenda {
@@ -184,8 +186,21 @@ main {
 
 /* Equipamentos por localidade */
 
+.localidade-dashboard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.localidade-dashboard h2 {
+    margin: 0;
+    color: #074b69;
+    font-size: 1.15rem;
+}
+
 .texto-localidade {
-    margin-bottom: 24px;
+    margin-bottom: 4px;
 }
 
 .lista-localidades {
@@ -203,16 +218,16 @@ main {
 
 .barra-localidade {
     height: 12px;
-    background: #e5eaf2;
-    border-radius: 999px;
     overflow: hidden;
+    background: #edeff0;
+    border-radius: 4px;
 }
 
 .barra-localidade-preenchimento {
-    height: 100%;
-    background: #2563eb;
-    border-radius: 999px;
     width: 0%;
+    height: 100%;
+    background: #40807e;
+    border-radius: 4px;
 }
 
 .botao-consultar-localidade {
@@ -225,20 +240,41 @@ main {
     }
 
     .grafico-status {
-        grid-column: span 2;
+        grid-column: span 1;
     }
 }
 
 @media (max-width: 560px) {
-    body {
-        padding: 12px;
-    }
-
     .grade {
         grid-template-columns: 1fr;
     }
 
     .grafico-status {
         grid-column: span 1;
+    }
+
+    .cartao {
+        padding: 18px;
+    }
+
+    .grafico-status-conteudo {
+        gap: 14px;
+    }
+
+    .grafico-circular {
+        flex-basis: 100px;
+        width: 100px;
+        height: 100px;
+    }
+
+    .grafico-circular-centro {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao {
+        transition: none;
     }
 }

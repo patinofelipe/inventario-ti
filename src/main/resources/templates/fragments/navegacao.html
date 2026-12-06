@@ -1,0 +1,52 @@
+<aside th:fragment="navegacao"
+       xmlns:th="http://www.thymeleaf.org"
+       class="menu-lateral">
+
+    <!-- Identificação do usuário -->
+    <div class="menu-usuario"
+         th:if="${usuarioLogado != null}">
+
+        <strong th:text="${usuarioLogado.nome}">
+            Usuário
+        </strong>
+
+        <span th:text="${usuarioLogado.perfil}">
+            Perfil
+        </span>
+
+        <small th:text="${usuarioLogado.email}">
+            email
+        </small>
+
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}"/>
+
+            <button type="submit" class="menu-sair">
+                Sair do sistema
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Navegação principal -->
+    <nav class="menu-links" aria-label="Navegação principal">
+
+        <a th:href="@{/}" class="menu-link">
+            Dashboard
+        </a>
+
+        <a th:href="@{/equipamentos}" class="menu-link">
+            Equipamentos
+        </a>
+
+        <a th:if="${usuarioLogado != null and usuarioLogado.administrador}"
+           th:href="@{/usuarios}"
+           class="menu-link">
+            Usuários
+        </a>
+
+    </nav>
+
+</aside>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Equipamentos por localidade | Inventário TI</title>
+
+    <link rel="stylesheet" th:href="@{/css/cabecalho-institucional.css}">
+    <link rel="stylesheet" th:href="@{/css/navegacao.css}">
+    <link rel="stylesheet" th:href="@{/css/layout-institucional.css}">
+    <link rel="stylesheet" th:href="@{/css/equipamentos-localidades.css}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/cabecalho-institucional :: cabecalhoInstitucional}"></header>
+
+<div class="estrutura-aplicacao">
+
+    <aside th:replace="~{fragments/navegacao :: navegacao}"></aside>
+
+    <div class="conteudo-principal">
+        <main>
+
+            <section class="cabecalho-localidades">
+                <h1>Equipamentos por localidade</h1>
+                <p>
+                    Consulte a distribuição dos equipamentos cadastrados
+                    por localidade.
+                </p>
+            </section>
+
+            <section class="painel-localidades">
+
+                <div class="ferramentas-localidades">
+                    <label for="pesquisaLocalidade">
+                        Pesquisar localidade
+                    </label>
+
+                    <input
+                        type="search"
+                        id="pesquisaLocalidade"
+                        placeholder="Digite o nome da localidade..."
+                        autocomplete="off">
+                </div>
+
+                <div class="grade-localidades"
+                     id="listaLocalidades"
+                     th:if="${!#lists.isEmpty(dadosLocalidade)}">
+
+                    <article class="cartao-localidade"
+                             th:each="item : ${dadosLocalidade}"
+                             th:attr="data-localidade=${item[0]}">
+
+                        <div class="informacao-localidade">
+                            <span class="rotulo-localidade">LOCALIDADE</span>
+
+                            <h2 th:text="${item[0]}">
+                                Nome da localidade
+                            </h2>
+
+                            <p class="quantidade-localidade">
+                                <strong th:text="${item[1]}">0</strong>
+                                <span>equipamento(s) cadastrado(s)</span>
+                            </p>
+                        </div>
+
+                        <a class="botao-localidade"
+                           th:href="@{/equipamentos(localidade=${item[0]})}">
+                            Consultar equipamentos
+                        </a>
+
+                    </article>
+                </div>
+
+                <div class="mensagem-vazia"
+                     th:if="${#lists.isEmpty(dadosLocalidade)}">
+                    <h2>Nenhuma localidade encontrada</h2>
+                    <p>
+                        Ainda não existem equipamentos cadastrados
+                        com localidade informada.
+                    </p>
+                </div>
+
+                <p class="mensagem-sem-resultado"
+                   id="mensagemSemResultado"
+                   hidden>
+                    Nenhuma localidade corresponde à pesquisa.
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    const campoPesquisa = document.getElementById('pesquisaLocalidade');
+    const cartoes = document.querySelectorAll('.cartao-localidade');
+    const mensagemSemResultado =
+        document.getElementById('mensagemSemResultado');
+
+    campoPesquisa.addEventListener('input', function () {
+        const pesquisa = this.value.trim().toLocaleLowerCase('pt-BR');
+        let quantidadeVisivel = 0;
+
+        cartoes.forEach(function (cartao) {
+            const localidade = cartao.dataset.localidade.toLocaleLowerCase('pt-BR');
+            const corresponde = localidade.includes(pesquisa);
+
+            cartao.hidden = !corresponde;
+
+            if (corresponde) {
+                quantidadeVisivel++;
+            }
+        });
+
+        mensagemSemResultado.hidden =
+            quantidadeVisivel > 0 || cartoes.length === 0;
+    });
+</script>
+
+</body>
+</html>

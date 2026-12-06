@@ -1,0 +1,177 @@
+.cabecalho-localidades {
+    margin-bottom: 24px;
+}
+
+.cabecalho-localidades h1 {
+    margin: 0 0 8px;
+    color: #414042;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.cabecalho-localidades p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.painel-localidades {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+}
+
+.ferramentas-localidades {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 460px;
+    margin-bottom: 24px;
+}
+
+.ferramentas-localidades label {
+    color: #414042;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ferramentas-localidades input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #a9a9a9;
+    border-radius: 4px;
+    background: #fff;
+    color: #414042;
+    font-size: 14px;
+}
+
+.ferramentas-localidades input:focus {
+    outline: 2px solid #0095D4;
+    outline-offset: 2px;
+}
+
+.grade-localidades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cartao-localidade {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.cartao-localidade[hidden] {
+    display: none;
+}
+
+.rotulo-localidade {
+    color: #477F70;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.informacao-localidade h2 {
+    margin: 8px 0 14px;
+    color: #414042;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.quantidade-localidade {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.quantidade-localidade strong {
+    color: #414042;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.botao-localidade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #6B9B8D;
+    border-radius: 4px;
+    background: transparent;
+    color: #477F70;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.botao-localidade:hover {
+    background: #EDF5F1;
+    border-color: #477F70;
+    color: #356E5D;
+}
+
+.botao-localidade:focus-visible {
+    outline: 3px solid #00B142;
+    outline-offset: 3px;
+}
+
+.mensagem-vazia,
+.mensagem-sem-resultado {
+    padding: 28px 16px;
+    text-align: center;
+    color: #666;
+}
+
+.mensagem-vazia h2 {
+    margin: 0 0 8px;
+    color: #414042;
+    font-size: 18px;
+}
+
+.mensagem-vazia p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.mensagem-sem-resultado {
+    margin: 0;
+    font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+    .grade-localidades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .painel-localidades {
+        padding: 16px;
+    }
+
+    .grade-localidades {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-localidades h1 {
+        font-size: 21px;
+    }
+}
