@@ -138,7 +138,50 @@
                 Consultar equipamentos
             </a>
         </article>
+                 <article class="cartao">
+            <div class="rotulo">Equipamentos sem IP</div>
 
+            <div class="numero"
+                 th:text="${equipamentosSemIp}">0</div>
+
+            <p class="descricao">
+                Equipamentos sem endereço IP cadastrado.
+            </p>
+
+            <a class="botao" th:href="@{/equipamentos(pendencia='semIp')}">
+                Consultar equipamentos
+            </a>
+        </article>
+
+        <article class="cartao">
+            <div class="rotulo">Equipamentos sem MAC</div>
+
+            <div class="numero"
+                 th:text="${equipamentosSemMac}">0</div>
+
+            <p class="descricao">
+                Equipamentos sem endereço MAC cadastrado.
+            </p>
+
+            <a class="botao" th:href="@{/equipamentos(pendencia='semMac')}">
+                Consultar equipamentos
+            </a>
+        </article>
+
+        <article class="cartao">
+            <div class="rotulo">Cadastros incompletos</div>
+
+            <div class="numero"
+                 th:text="${cadastrosIncompletos}">0</div>
+
+            <p class="descricao">
+                Equipamentos sem endereço IP ou MAC.
+            </p>
+
+            <a class="botao" th:href="@{/equipamentos(pendencia='incompletos')}">
+                Consultar equipamentos
+            </a>
+        </article>
     </section>
 
 

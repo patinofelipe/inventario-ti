@@ -45,6 +45,7 @@ public class EquipamentoController {
             @RequestParam(required = false) String nrp,
             @RequestParam(required = false) String localidade,
             @RequestParam(required = false) String ip,
+            @RequestParam(required = false) String pendencia,
             Model model) {
 
         Stream<Equipamento> consulta =
@@ -81,6 +82,23 @@ public class EquipamentoController {
                     e.getIp().startsWith(filtro));
         }
 
+                if ("semIp".equals(pendencia)) {
+            consulta = consulta.filter(e ->
+                    e.getIp() == null || e.getIp().isBlank());
+        }
+
+        if ("semMac".equals(pendencia)) {
+            consulta = consulta.filter(e ->
+                    e.getMacAddress() == null || e.getMacAddress().isBlank());
+        }
+
+        if ("incompletos".equals(pendencia)) {
+            consulta = consulta.filter(e ->
+                    e.getIp() == null || e.getIp().isBlank()
+                    || e.getMacAddress() == null
+                    || e.getMacAddress().isBlank());
+        }
+
         List<Equipamento> equipamentos = consulta.toList();
 
         model.addAttribute("equipamentos", equipamentos);
@@ -88,6 +106,7 @@ public class EquipamentoController {
         model.addAttribute("nrp", nrp);
         model.addAttribute("localidade", localidade);
         model.addAttribute("ip", ip);
+        model.addAttribute("pendencia", pendencia);
 
         return "equipamentos";
     }

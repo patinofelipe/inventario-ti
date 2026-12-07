@@ -37,14 +37,20 @@ public class HomeController {
         model.addAttribute("equipamentosAtivos", ativos);
         model.addAttribute("equipamentosInativos", inativos);
         model.addAttribute("percentualAtivos", percentualAtivos);
-                long equipamentosSemIp =
-                equipamentoRepository.contarSemIp();
+
+        long equipamentosSemIp =
+               equipamentoRepository.contarSemIp();
 
         long equipamentosSemMac =
-                equipamentoRepository.contarSemMacAddress();
+               equipamentoRepository.contarSemMacAddress();
+
+        long cadastrosIncompletos =
+               equipamentoRepository.contarCadastrosIncompletos();
 
         model.addAttribute("equipamentosSemIp", equipamentosSemIp);
         model.addAttribute("equipamentosSemMac", equipamentosSemMac);
+        model.addAttribute("cadastrosIncompletos", cadastrosIncompletos);
+
 
         List<Object[]> dadosLocalidade =
                 equipamentoRepository.contarPorLocalidade();

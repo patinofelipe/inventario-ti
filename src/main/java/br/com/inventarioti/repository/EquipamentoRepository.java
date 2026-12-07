@@ -45,4 +45,14 @@ List<Object[]> contarPorLocalidade();
         """)
     long contarSemMacAddress();
 
+      @Query("""
+    SELECT COUNT(e)
+    FROM Equipamento e
+    WHERE e.ip IS NULL
+       OR TRIM(e.ip) = ''
+       OR e.macAddress IS NULL
+       OR TRIM(e.macAddress) = ''
+    """)
+long contarCadastrosIncompletos();
+
 }

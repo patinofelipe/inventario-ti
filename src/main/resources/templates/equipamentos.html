@@ -162,6 +162,11 @@
         <form th:action="@{/equipamentos}"
               method="get"
               class="filtros">
+    <input type="hidden"
+           name="pendencia"
+           th:value="${pendencia}"
+           th:if="${pendencia != null}">
+
 
             <div class="campo">
                 <label for="numero">Número</label>
