@@ -105,6 +105,28 @@
     font-weight: 600;
 }
 
+/* Barra proporcional de equipamentos por localidade */
+.barra-distribuicao {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.barra-distribuicao-fundo {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e8ecef;
+}
+
+.barra-distribuicao-preenchimento {
+    width: 0;
+    height: 100%;
+    border-radius: 6px;
+    background: #0095D4;
+    transition: width 0.5s ease;
+}
+
 .botao-localidade {
     display: inline-flex;
     align-items: center;

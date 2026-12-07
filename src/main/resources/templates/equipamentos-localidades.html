@@ -50,8 +50,9 @@
                      th:if="${!#lists.isEmpty(dadosLocalidade)}">
 
                     <article class="cartao-localidade"
-                             th:each="item : ${dadosLocalidade}"
-                             th:attr="data-localidade=${item[0]}">
+                       th:each="item : ${dadosLocalidade}"
+                       th:attr="data-localidade=${item[0]},
+                         data-quantidade=${item[1]}">
 
                         <div class="informacao-localidade">
                             <span class="rotulo-localidade">LOCALIDADE</span>
@@ -64,6 +65,16 @@
                                 <strong th:text="${item[1]}">0</strong>
                                 <span>equipamento(s) cadastrado(s)</span>
                             </p>
+                            <div class="barra-distribuicao"
+                                                 role="img"
+                               th:attr="aria-label=|Distribuição: ${item[1]} equipamentos|">
+
+    <div class="barra-distribuicao-fundo">
+        <div class="barra-distribuicao-preenchimento"></div>
+    </div>
+
+</div>
+
                         </div>
 
                         <a class="botao-localidade"
@@ -100,7 +111,25 @@
     const cartoes = document.querySelectorAll('.cartao-localidade');
     const mensagemSemResultado =
         document.getElementById('mensagemSemResultado');
+         // Calcula a proporção das barras por localidade
+const quantidades = Array.from(cartoes).map(function (cartao) {
+    return Number(cartao.dataset.quantidade);
+});
 
+const maiorQuantidade = Math.max(0, ...quantidades);
+
+cartoes.forEach(function (cartao) {
+    const quantidade = Number(cartao.dataset.quantidade);
+    const barra = cartao.querySelector(
+        '.barra-distribuicao-preenchimento'
+    );
+
+    const percentual = maiorQuantidade > 0
+        ? (quantidade / maiorQuantidade) * 100
+        : 0;
+
+    barra.style.width = percentual + '%';
+});
     campoPesquisa.addEventListener('input', function () {
         const pesquisa = this.value.trim().toLocaleLowerCase('pt-BR');
         let quantidadeVisivel = 0;
