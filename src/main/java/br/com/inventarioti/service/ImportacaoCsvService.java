@@ -105,6 +105,10 @@ public class ImportacaoCsvService {
             if (nrp.isBlank()) {
                 erros.add("NRP obrigatório");
             }
+            if (!nrp.isBlank() && !nrp.matches("\\d{6}")) {
+                erros.add("NRP inválido: informe exatamente seis dígitos, "
+                        + "com ou sem ponto (exemplo: 123456 ou 123.456)");
+            }
             if (localidade.isBlank()) {
                 erros.add("Localidade obrigatória");
             }
