@@ -6,14 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Equipamentos | Inventário TI</title>
 
+    <link rel="stylesheet" th:href="@{/css/cabecalho-institucional.css}">
+    <link rel="stylesheet" th:href="@{/css/navegacao.css}">
+    <link rel="stylesheet" th:href="@{/css/layout-institucional.css}">
     <link rel="stylesheet" th:href="@{/css/equipamentos.css}">
-    <link rel="stylesheet" th:href="@{/css/cabecalho.css}">
 </head>
 
 <body>
-<div class="container">
+<header th:replace="~{fragments/cabecalho-institucional :: cabecalhoInstitucional}"></header>
 
-    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+<div class="estrutura-aplicacao">
+    <aside th:replace="~{fragments/navegacao :: navegacao}"></aside>
+
+    <div class="conteudo-principal">
+        <div class="container">
 
     <header class="cabecalho">
         <div>
@@ -294,6 +300,8 @@
         </div>
     </section>
 
+        </div>
+    </div>
 </div>
 
 <script th:src="@{/js/equipamentos.js}"></script>
