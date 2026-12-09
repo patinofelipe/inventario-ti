@@ -32,6 +32,9 @@ public class Usuario {
     @Column(name = "senha_hash", nullable = false, length = 255)
     private String senhaHash;
 
+    @Column(name = "troca_senha_obrigatoria", nullable = false)
+    private boolean trocaSenhaObrigatoria;
+
     @Column(name = "ativo", nullable = false)
     private boolean ativo;
 
@@ -79,6 +82,14 @@ private java.time.LocalDateTime atualizadoEm;
 
     public String getSenhaHash() {
         return senhaHash;
+    }
+
+    public boolean isTrocaSenhaObrigatoria() {
+        return trocaSenhaObrigatoria;
+    }
+
+    public void setTrocaSenhaObrigatoria(boolean trocaSenhaObrigatoria) {
+        this.trocaSenhaObrigatoria = trocaSenhaObrigatoria;
     }
 
     public boolean isAtivo() {

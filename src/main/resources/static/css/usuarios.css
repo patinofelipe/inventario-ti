@@ -1,25 +1,20 @@
-.barra-container {
-    width: 100%;
-    max-width: 1500px;
-    margin: 0 auto;
-}
 
+/* Página de usuários - Layout institucional */
 
 * {
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    padding: 24px;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    font-family: Roboto, Arial, sans-serif;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
 }
 
 .container {
-    max-width: 1100px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
 }
 
 .cabecalho {
@@ -31,70 +26,17 @@ body {
     margin-bottom: 24px;
 }
 
-h1 {
+.cabecalho h1 {
     margin: 0 0 8px;
+    color: var(--azul-escuro);
+    font-size: 24px;
+    font-weight: 600;
 }
 
 .subtitulo {
     margin: 0;
     color: #64748b;
-}
-
-.painel {
-    padding: 24px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th,
-td {
-    padding: 14px 12px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-th {
-    background: #f8fafc;
-    color: #475569;
-}
-
-.situacao {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.ativo {
-    color: #166534;
-    background: #dcfce7;
-}
-
-.inativo {
-    color: #991b1b;
-    background: #fee2e2;
-}
-
-.botao {
-    display: inline-block;
-    padding: 11px 16px;
-    border-radius: 7px;
-    background: #1d4ed8;
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.botao:hover {
-    background: #1e40af;
+    font-size: 14px;
 }
 
 .botoes-cabecalho {
@@ -103,31 +45,119 @@ th {
     flex-wrap: wrap;
 }
 
-.mensagem {
-    padding: 12px;
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--azul-escuro);
+    border-radius: 5px;
+    background: var(--azul-escuro);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.botao:hover {
+    background: #064657;
+}
+
+.painel {
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--cor-borda);
     border-radius: 7px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--azul-escuro);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background: #eaf4f3;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.situacao {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ativo {
+    color: #18794e;
+    background: #e8f5e9;
+}
+
+.inativo {
+    color: #c62828;
+    background: #ffebee;
+}
+
+.mensagem {
+    padding: 12px 15px;
+    border-radius: 5px;
     margin-bottom: 16px;
+    font-size: 13px;
 }
 
 .mensagem-sucesso {
-    background: #dcfce7;
-    color: #166534;
+    background: #e8f5e9;
+    color: #18794e;
+    border: 1px solid #b7dfc3;
 }
 
 .mensagem-erro {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #efb5b5;
 }
 
 .vazio {
-    padding: 24px;
+    padding: 28px 16px;
     text-align: center;
     color: #64748b;
+    font-size: 14px;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 14px;
+@media (max-width: 768px) {
+    .cabecalho {
+        align-items: flex-start;
+    }
+
+    .cabecalho h1 {
+        font-size: 21px;
     }
 
     .painel {
@@ -136,7 +166,35 @@ th {
 
     th,
     td {
-        padding: 10px 8px;
-        font-size: 13px;
+        padding: 10px 9px;
+        font-size: 12px;
     }
+
+    .botao {
+        width: 100%;
+    }
+}
+
+/* Botão de redefinição de senha: sempre visível */
+.botao-redefinir {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid #6B9B8D;
+    border-radius: 4px;
+    background: transparent;
+    color: #477F70;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-redefinir:hover {
+    background: #EDF5F1;
+    border-color: #477F70;
+    color: #356E5D;
 }

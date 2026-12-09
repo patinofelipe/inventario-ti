@@ -8,6 +8,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import br.com.inventarioti.repository.UsuarioRepository;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -46,7 +48,8 @@ public AuthenticationProvider authenticationProvider(
     @Bean
 public SecurityFilterChain securityFilterChain(
         HttpSecurity http,
-        AuthenticationProvider authenticationProvider) throws Exception {
+        AuthenticationProvider authenticationProvider,
+        UsuarioRepository usuarioRepository) throws Exception {
         AuthenticationFailureHandler failureHandler = (request, response, exception) -> {
     if (exception instanceof BadCredentialsException) {
         controleLoginService.registrarFalha(
@@ -65,6 +68,10 @@ AuthenticationSuccessHandler successHandler = (request, response, authentication
 
         http
     .authenticationProvider(authenticationProvider)
+    .addFilterAfter(
+        new TrocaSenhaObrigatoriaFilter(usuarioRepository),
+        AnonymousAuthenticationFilter.class
+    )
     .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
         "/login",

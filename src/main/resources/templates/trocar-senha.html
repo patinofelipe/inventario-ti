@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Troca obrigatória de senha | Inventário TI</title>
+
+    <link rel="stylesheet" th:href="@{/css/cabecalho-institucional.css}">
+    <link rel="stylesheet" th:href="@{/css/trocar-senha.css}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/cabecalho-institucional :: cabecalhoInstitucional}"></header>
+
+<main class="troca-container">
+    <section class="troca-card">
+
+        <div class="troca-icone" aria-hidden="true">🔐</div>
+
+        <h1>Atualização obrigatória de senha</h1>
+
+        <p class="troca-introducao">
+            Sua senha foi redefinida pelo administrador.
+            Para continuar utilizando o Inventário TI,
+            cadastre uma nova senha pessoal.
+        </p>
+
+        <div class="mensagem mensagem-erro"
+             th:if="${erro != null}"
+             th:text="${erro}">
+        </div>
+
+        <div class="mensagem mensagem-sucesso"
+             th:if="${sucesso != null}"
+             th:text="${sucesso}">
+        </div>
+
+        <form th:action="@{/trocar-senha}" method="post">
+
+            <div class="campo-senha">
+                <label for="novaSenha">Nova senha</label>
+                <input
+                    type="password"
+                    id="novaSenha"
+                    name="novaSenha"
+                    minlength="12"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    placeholder="Digite sua nova senha"
+                    required>
+            </div>
+
+            <div class="campo-senha">
+                <label for="confirmarSenha">Confirme a nova senha</label>
+                <input
+                    type="password"
+                    id="confirmarSenha"
+                    name="confirmarSenha"
+                    minlength="12"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    placeholder="Digite novamente a nova senha"
+                    required>
+            </div>
+
+            <p class="orientacao-senha">
+                A senha deve conter entre 12 e 72 caracteres.
+            </p>
+
+            <button type="submit" class="botao-confirmar">
+                Salvar nova senha
+            </button>
+        </form>
+
+        <form th:action="@{/logout}" method="post" class="form-sair">
+            <button type="submit" class="botao-sair">
+                Sair do sistema
+            </button>
+        </form>
+
+    </section>
+</main>
+
+</body>
+</html>

@@ -30,28 +30,32 @@
         </div>
 
         <div class="acoes-cabecalho">
-            <a class="botao botao-secundario"
-              th:href="@{/}"
-              title="Voltar à página inicial">
-              Home
-            </a>
             <a class="botao botao-principal"
                th:href="@{/equipamentos/novo}">
                 + Novo equipamento
             </a>
 
-            <a class="botao botao-secundario"
-               th:href="@{/equipamentos/exportar}">
-                Exportar CSV
-            </a>
+            <details class="menu-acoes">
+                <summary class="menu-acoes-resumo">
+                    Mais ações
+                    <span aria-hidden="true">▾</span>
+                </summary>
 
-            <button type="button"
-                    id="alternarImportacao"
-                    class="botao botao-secundario"
-                    aria-controls="painelImportacao"
-                    aria-expanded="false">
-                Importar CSV
-            </button>
+                <div class="menu-acoes-lista">
+                    <a class="menu-acoes-item"
+                       th:href="@{/equipamentos/exportar}">
+                        Exportar CSV
+                    </a>
+
+                    <button type="button"
+                            id="alternarImportacao"
+                            class="menu-acoes-item"
+                            aria-controls="painelImportacao"
+                            aria-expanded="false">
+                        Importar CSV
+                    </button>
+                </div>
+            </details>
         </div>
     </header>
 
@@ -162,66 +166,84 @@
     </div>
 
     <!-- Formulário de filtros -->
-    <section class="painel">
-        <h2>Pesquisar equipamentos</h2>
+        <!-- Pesquisa avançada -->
+    <details class="painel pesquisa-avancada"
+             th:open="${(numero != null and !#strings.isEmpty(numero))
+                    or (nrp != null and !#strings.isEmpty(nrp))
+                    or (localidade != null and !#strings.isEmpty(localidade))
+                    or (ip != null and !#strings.isEmpty(ip))
+                    or pendencia != null}">
 
-        <form th:action="@{/equipamentos}"
-              method="get"
-              class="filtros">
-    <input type="hidden"
-           name="pendencia"
-           th:value="${pendencia}"
-           th:if="${pendencia != null}">
+        <summary class="pesquisa-avancada-resumo">
+            <span>
+                <strong>Pesquisa avançada</strong>
+                <small>Filtre equipamentos por número, NRP, localidade ou IP.</small>
+            </span>
+            <span class="pesquisa-avancada-seta" aria-hidden="true">▾</span>
+        </summary>
 
+        <div class="pesquisa-avancada-conteudo">
 
-            <div class="campo">
-                <label for="numero">Número</label>
-                <input type="text"
-                       id="numero"
-                       name="numero"
-                       placeholder="Número do equipamento"
-                       th:value="${numero}">
-            </div>
+            <form th:action="@{/equipamentos}"
+                  method="get"
+                  class="filtros">
 
-            <div class="campo">
-                <label for="nrp">NRP</label>
-                <input type="text"
-                       id="nrp"
-                       name="nrp"
-                       placeholder="Pesquisar NRP"
-                       th:value="${nrp}">
-            </div>
+                <input type="hidden"
+                       name="pendencia"
+                       th:value="${pendencia}"
+                       th:if="${pendencia != null}">
 
-            <div class="campo">
-                <label for="localidade">Localidade</label>
-                <input type="text"
-                       id="localidade"
-                       name="localidade"
-                       placeholder="Ex.: Brasília"
-                       th:value="${localidade}">
-            </div>
+                <div class="campo">
+                    <label for="numero">Número</label>
+                    <input type="text"
+                           id="numero"
+                           name="numero"
+                           placeholder="Número do equipamento"
+                           th:value="${numero}">
+                </div>
 
-            <div class="campo">
-                <label for="ip">IP ou prefixo de IP</label>
-                <input type="text"
-                       id="ip"
-                       name="ip"
-                       placeholder="Ex.: 192.168.1"
-                       th:value="${ip}">
-            </div>
+                <div class="campo">
+                    <label for="nrp">NRP</label>
+                    <input type="text"
+                           id="nrp"
+                           name="nrp"
+                           placeholder="Pesquisar NRP"
+                           th:value="${nrp}">
+                </div>
 
-            <div class="acoes-filtro">
-                <button type="submit" class="botao botao-principal">
-                    Pesquisar
-                </button>
+                <div class="campo">
+                    <label for="localidade">Localidade</label>
+                    <input type="text"
+                           id="localidade"
+                           name="localidade"
+                           placeholder="Ex.: Brasília"
+                           th:value="${localidade}">
+                </div>
 
-                <a th:href="@{/equipamentos}"
-                   class="botao botao-secundario">
-                    Limpar filtros
-                </a>
-            </div>
-        </form>
-    </section>
+                <div class="campo">
+                    <label for="ip">IP ou prefixo de IP</label>
+                    <input type="text"
+                           id="ip"
+                           name="ip"
+                           placeholder="Ex.: 192.168.1"
+                           th:value="${ip}">
+                </div>
+
+                <div class="acoes-filtro">
+                    <button type="submit" class="botao botao-principal">
+                        Pesquisar
+                    </button>
+
+                    <a th:href="@{/equipamentos}"
+                       class="botao botao-secundario">
+                        Limpar filtros
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </details>
+
 
     <!-- Tabela de equipamentos -->
     <section class="painel">
@@ -266,7 +288,7 @@
                                 Editar
                             </a>
 
-                            
+
 <form class="form-excluir"
       th:action="@{/equipamentos/{id}/excluir(id=${equipamento.id})}"
       method="post"
